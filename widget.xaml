@@ -23,6 +23,8 @@
             <Border.ContextMenu>
                 <ContextMenu x:Name="WidgetMenu">
                     <MenuItem x:Name="MenuRefresh" Header="Обновить"/>
+                    <MenuItem x:Name="MenuAddEndpoint" Header="Добавить эндпоинт…"/>
+                    <MenuItem x:Name="MenuRemoveEndpoint" Header="Удалить эндпоинт"/>
                     <Separator/>
                     <MenuItem x:Name="MenuExit" Header="Закрыть виджет"/>
                 </ContextMenu>
@@ -47,7 +49,7 @@
                     <TextBlock x:Name="AppText" Grid.Column="1" Text="Вход в Opencode"
                                Foreground="#F5FFFFFF" FontSize="15" VerticalAlignment="Center">
                         <TextBlock.Effect>
-                            <DropShadowEffect BlurRadius="5" ShadowDepth="1" Direction="270" Opacity="0.7" Color="#000000"/>
+                            <DropShadowEffect BlurRadius="6" ShadowDepth="0" Direction="270" Opacity="1" Color="#000000"/>
                         </TextBlock.Effect>
                     </TextBlock>
                 </Grid>
@@ -70,10 +72,13 @@
                     <TextBlock x:Name="BrowserText" Grid.Column="1" Text="Вход в Opencode в браузере"
                                Foreground="#F5FFFFFF" FontSize="15" VerticalAlignment="Center">
                         <TextBlock.Effect>
-                            <DropShadowEffect BlurRadius="5" ShadowDepth="1" Direction="270" Opacity="0.7" Color="#000000"/>
+                            <DropShadowEffect BlurRadius="6" ShadowDepth="0" Direction="270" Opacity="1" Color="#000000"/>
                         </TextBlock.Effect>
                     </TextBlock>
                 </Grid>
+
+                <!-- Custom WebSocket endpoint rows are added here -->
+                <StackPanel x:Name="ExtraRows"/>
             </StackPanel>
         </Border>
     </Grid>
