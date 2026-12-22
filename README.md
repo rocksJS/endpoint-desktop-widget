@@ -7,6 +7,9 @@
 
 ![OpenCode Login Widget](docs/screenshot.png)
 
+**Готовый exe:** [EndpointDesktopWidget.exe](https://github.com/rocksJS/endpoint-desktop-widget/releases/latest)
+— автономная нативная сборка для Windows 10/11: один файл, без Python и без PowerShell-скриптов рядом.
+
 ## Что показывает
 
 - **Вход в Opencode** — вход в приложении OpenCode (проверяется по `opencode.db`);
@@ -21,17 +24,24 @@
 
 Подробный список — в [REQUIREMENTS.md](REQUIREMENTS.md). Кратко:
 
-- **Обязательно:** Windows 10/11, встроенные Windows PowerShell 5.1 и .NET Framework 4.x,
-  запущенный рабочий стол Проводника. Права администратора не нужны.
-- **Для статусов входа OpenCode:** Python 3.7+ (через `py.exe` или `python.exe` в `PATH`;
-  только стандартная библиотека, без `pip`), приложение OpenCode с выполненным входом и
-  Google Chrome с входом на `opencode.ai`. Без Python виджет запускается, но обе строки
-  входа остаются серыми.
+- **Готовый exe:** Windows 10/11 x64 с встроенным .NET Framework 4.x; Python и PowerShell-скрипты
+  не нужны. Нужен только запущенный рабочий стол Проводника; права администратора не нужны.
+- **Обязательно для исходной PowerShell-версии:** Windows 10/11, встроенные Windows PowerShell 5.1
+  и .NET Framework 4.x.
+- **Для статусов входа OpenCode (только PowerShell-версия):** Python 3.7+ (через `py.exe` или
+  `python.exe` в `PATH`; только стандартная библиотека, без `pip`), приложение OpenCode с
+  выполненным входом и Google Chrome с входом на `opencode.ai`. Без Python виджет запускается,
+  но обе строки входа остаются серыми. В exe проверка статусов встроена и работает без Python.
 - **Для WebSocket-строк:** доступный адрес `ws://` или `wss://`, сервер присылает `true`/`false`.
 
 ## Запуск
 
-Дважды щёлкните `start-widget.vbs` (окно консоли не появляется).
+**Готовый exe:** скачайте `EndpointDesktopWidget.exe` со страницы
+[Releases](https://github.com/rocksJS/endpoint-desktop-widget/releases/latest) и запустите двойным
+щелчком. Один файл, установка не требуется; настройки, эндпоинты и лог хранятся там же —
+в `%APPDATA%\OpenCodeWidget\`.
+
+**Исходная PowerShell-версия:** дважды щёлкните `start-widget.vbs` (окно консоли не появляется).
 
 ## Автозапуск
 
@@ -86,7 +96,23 @@
 - `start-widget.vbs` — запуск без окна консоли;
 - `install.bat` / `uninstall.bat` — автозапуск;
 - `docs/screenshot.png` — превью для README;
-- `REQUIREMENTS.md` — что нужно для корректной работы.
+- `REQUIREMENTS.md` — что нужно для корректной работы;
+- `src/Widget.cs` — исходный код автономной сборки (C#/.NET Framework, WPF);
+- `build.ps1`, `app.ico` — скрипт сборки exe и иконка;
+- `dist/EndpointDesktopWidget.exe` — результат сборки (в репозитории не хранится, прикладывается
+  к релизу).
 
-Требуется Windows PowerShell 5.1 (есть в Windows 10/11); для статусов входа — Python 3.7+.
-Настройки, эндпоинты и лог: `%APPDATA%\OpenCodeWidget\`.
+## Сборка exe из исходников
+
+Нужен только .NET Framework 4.x (встроен в Windows 10/11):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1
+```
+
+Готовый файл появится в `dist\EndpointDesktopWidget.exe`. Проверка статусов без запуска окна:
+`EndpointDesktopWidget.exe --status` (выводит JSON). В exe проверка входа OpenCode и Chrome
+реализована нативно через системный `winsqlite3.dll`; Python не требуется.
+
+Требуется Windows PowerShell 5.1 (есть в Windows 10/11); для статусов входа PowerShell-версии —
+Python 3.7+. Настройки, эндпоинты и лог: `%APPDATA%\OpenCodeWidget\`.

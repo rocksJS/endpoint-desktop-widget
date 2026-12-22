@@ -1,6 +1,20 @@
 # Требования для корректной работы
 
-## Обязательные
+## Готовая сборка (`EndpointDesktopWidget.exe`)
+
+| Компонент | Требование | Зачем нужно |
+|---|---|---|
+| ОС | Windows 10 или 11 (x64) с активным сеансом рабочего стола | WPF-интерфейс и закрепление окна за значками рабочего стола через Win32 |
+| .NET Framework | 4.x с WPF и `System.Net.WebSockets.ClientWebSocket` (встроен в Windows 10/11) | Приложение собрано под .NET Framework 4.x |
+| `winsqlite3.dll` | Системная библиотека SQLite в `%SystemRoot%\System32` (входит в Windows 10/11) | Проверка статусов входа OpenCode и Chrome без Python |
+| Проводник | Запущен `explorer.exe` (рабочий стол Windows) | Виджет встраивается в список значков рабочего стола |
+| Права | Обычный пользователь, права администратора не нужны | Запись настроек в `%APPDATA%\OpenCodeWidget\` |
+
+Python, PowerShell-скрипты, `pip`, Node.js и сторонние библиотеки для exe **не требуются**:
+проверка входов в OpenCode и Chrome встроена в exe. Условия для самих статусов (наличие
+`opencode.db`, вход в Chrome на `opencode.ai`) описаны ниже.
+
+## Исходная PowerShell-версия (`start-widget.vbs`)
 
 | Компонент | Требование | Зачем нужно |
 |---|---|---|
@@ -9,14 +23,13 @@
 | Проводник | Запущен `explorer.exe` (рабочий стол Windows) | Виджет встраивается в список значков рабочего стола |
 | Права | Обычный пользователь, права администратора не нужны | Запись настроек в `%APPDATA%\OpenCodeWidget\`; для `install.bat` — доступ к папке автозагрузки `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup` |
 
-Сторонние библиотеки, `pip`, Node.js и компиляторы не требуются.
-
 ## Для статусов входа OpenCode
 
 Без этих компонентов виджет запускается и WebSocket-строки работают, но строки входа
-остаются серыми.
+остаются серыми. В PowerShell-версии для проверки также нужен Python (см. ниже); в exe
+Python не нужен.
 
-### Python 3.7+
+### Python 3.7+ (только для PowerShell-версии)
 
 - Нужен настоящий Python 3.7 или новее, доступный как `py.exe` (Python Launcher) или
   `python.exe` в `PATH`.
@@ -61,11 +74,14 @@
 ## Быстрая проверка
 
 ```powershell
-$PSVersionTable.PSVersion   # должно быть 5.1.x
-py -3 --version             # или: python --version (должен быть Python 3.7+)
+[Environment]::OSVersion.Version                    # Windows 10/11
+Test-Path "$env:SystemRoot\System32\winsqlite3.dll" # нужно для exe
+$PSVersionTable.PSVersion                           # 5.1.x (для PowerShell-версии)
+py -3 --version                                      # Python 3.7+ (для PowerShell-версии)
 Test-Path "$env:LOCALAPPDATA\Google\Chrome\User Data"
 Test-Path "$env:USERPROFILE\.local\share\opencode\opencode.db"
 ```
 
-Если `py` и `python` не найдены, а строки входа нужны — установите Python 3 с python.org
-(в установщике оставьте включённым Python Launcher) и перезапустите виджет.
+Если для PowerShell-версии `py` и `python` не найдены, а строки входа нужны — установите
+Python 3 с python.org (в установщике оставьте включённым Python Launcher) и перезапустите
+виджет. Для exe это не требуется.
