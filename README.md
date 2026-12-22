@@ -17,6 +17,18 @@
 данных ещё нет, красная — эндпоинт прислал `false`. Статус входа обновляется каждые 5 секунд,
 состояние WebSocket-эндпоинтов — каждые 0.5 секунды.
 
+## Требования
+
+Подробный список — в [REQUIREMENTS.md](REQUIREMENTS.md). Кратко:
+
+- **Обязательно:** Windows 10/11, встроенные Windows PowerShell 5.1 и .NET Framework 4.x,
+  запущенный рабочий стол Проводника. Права администратора не нужны.
+- **Для статусов входа OpenCode:** Python 3.7+ (через `py.exe` или `python.exe` в `PATH`;
+  только стандартная библиотека, без `pip`), приложение OpenCode с выполненным входом и
+  Google Chrome с входом на `opencode.ai`. Без Python виджет запускается, но обе строки
+  входа остаются серыми.
+- **Для WebSocket-строк:** доступный адрес `ws://` или `wss://`, сервер присылает `true`/`false`.
+
 ## Запуск
 
 Дважды щёлкните `start-widget.vbs` (окно консоли не появляется).
@@ -73,7 +85,8 @@
 - `status.py` — проверка статусов входа OpenCode;
 - `start-widget.vbs` — запуск без окна консоли;
 - `install.bat` / `uninstall.bat` — автозапуск;
-- `docs/screenshot.png` — превью для README.
+- `docs/screenshot.png` — превью для README;
+- `REQUIREMENTS.md` — что нужно для корректной работы.
 
-Требуется Windows PowerShell 5.1 (есть в Windows 10/11) и Python через лаунчер `py`.
+Требуется Windows PowerShell 5.1 (есть в Windows 10/11); для статусов входа — Python 3.7+.
 Настройки, эндпоинты и лог: `%APPDATA%\OpenCodeWidget\`.
