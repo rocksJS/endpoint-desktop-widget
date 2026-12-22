@@ -8,7 +8,8 @@
 ![OpenCode Login Widget](docs/screenshot.png)
 
 **Готовый exe:** [EndpointDesktopWidget.exe](https://github.com/rocksJS/endpoint-desktop-widget/releases/latest)
-— автономная нативная сборка для Windows 10/11: один файл, без Python и без PowerShell-скриптов рядом.
+— ничего устанавливать не нужно: скачайте один файл для Windows 10/11 и запустите двойным щелчком.
+Python, PowerShell-скрипты и установщик не требуются.
 
 ## Что показывает
 
@@ -36,10 +37,11 @@
 
 ## Запуск
 
-**Готовый exe:** скачайте `EndpointDesktopWidget.exe` со страницы
+**Готовый exe (ничего устанавливать не нужно):** скачайте `EndpointDesktopWidget.exe` со страницы
 [Releases](https://github.com/rocksJS/endpoint-desktop-widget/releases/latest) и запустите двойным
-щелчком. Один файл, установка не требуется; настройки, эндпоинты и лог хранятся там же —
-в `%APPDATA%\OpenCodeWidget\`.
+щелчком. Один файл, установка не требуется, нужны только встроенные компоненты Windows 10/11;
+настройки, эндпоинты и лог хранятся в `%APPDATA%\OpenCodeWidget\`. Если нужен автозапуск — просто
+положите ярлык на exe в папку «Автозагрузка» (`Win+R` → `shell:startup`).
 
 **Исходная PowerShell-версия:** дважды щёлкните `start-widget.vbs` (окно консоли не появляется).
 
