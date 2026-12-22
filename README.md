@@ -7,9 +7,7 @@
 
 ![OpenCode Login Widget](docs/screenshot.png)
 
-**Готовый exe:** [EndpointDesktopWidget.exe](https://github.com/rocksJS/endpoint-desktop-widget/releases/latest)
-— ничего устанавливать не нужно: скачайте один файл для Windows 10/11 и запустите двойным щелчком.
-Python, PowerShell-скрипты и установщик не требуются.
+**Скачать:** [EndpointDesktopWidget.exe](https://github.com/rocksJS/endpoint-desktop-widget/releases/download/v1.0.0/EndpointDesktopWidget.exe)
 
 ## Что показывает
 
